@@ -15,7 +15,9 @@ ByteS kb::Data1::appendTask(kb::Task& tsk) {
 
 
 ByteS kb::Data1::appendSuperTask(kb::SuperTask& stsk) {
-    ByteS b = appendTask(stsk);
+    ByteS b;
+    b.append(stsk.getTitle());
+    b.append(stsk.getDescription());
     b.append(stsk.size());
 
     for(auto& f: stsk) {
@@ -66,7 +68,7 @@ std::optional<kb::SuperTask> kb::Data1::popSuperTask(ByteS& d) {
     auto mst = popTask(d);
     if(!mst.has_value()) {return {};}
 
-    kb::SuperTask output = {mst->getTitle(), mst->getDescription(), mst->getMark()};
+    kb::SuperTask output = {mst->getTitle(), mst->getDescription()};
     size_t size = {};
     d.pop(size);
 
@@ -149,5 +151,5 @@ std::optional<kb::MasterFrame> kb::DataManager::load(std::ifstream& f, std::stri
 	LoadOverride loader = version_wrapper[version].first;
 	if (loader == nullptr) {return {};}
 
-	return kb::Data1::popMasterFrame(d);
+	return loader(d);
 }

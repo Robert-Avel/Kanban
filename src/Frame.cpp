@@ -1,4 +1,5 @@
 #include "Frame.hpp"
+#include "SuperTask.hpp"
 #include <cstddef>
 #include <cstdint>
 
@@ -10,6 +11,22 @@ bool kb::Frame::duplicated(const std::string& title) {
     }
     return false;
 }
+
+std::list<kb::SuperTask>::iterator kb::Frame::getIterator(kb::index i)
+{
+	auto it = this->tasks.begin();
+	size_t i_ = 0;
+	while(it != this->tasks.end()) {
+		if(i == i_) {
+			return it;
+		}
+		i_++; it++;
+	}
+	return this->tasks.end();
+}
+
+
+std::list<kb::SuperTask>::iterator kb::Frame::endIterator() {return this->tasks.end();}
 
 std::pair<size_t, kb::SuperTask*> kb::Frame::newSuperTask(std::string title_, std::string description_) {
     if(duplicated(title_)) {return {SIZE_MAX, nullptr};}
@@ -26,8 +43,9 @@ std::pair<size_t, kb::SuperTask*> kb::Frame::newSuperTask(kb::SuperTask& st) {
 }
 
 kb::SuperTask* kb::Frame::getSuperTask(size_t index) {
-    if(index >= tasks.size()) {return nullptr;}
-    return &tasks.at(index);
+	auto it = this->getIterator(index);
+	if(it == this->endIterator()) {return nullptr;}
+    return &*it;
 }
 
 std::pair<size_t, kb::SuperTask*> kb::Frame::getSuperTask(std::string title) {
@@ -42,16 +60,11 @@ std::pair<size_t, kb::SuperTask*> kb::Frame::getSuperTask(std::string title) {
 
 
 bool kb::Frame::deleteSuperTask(size_t index, bool force) {
-    auto it = tasks.begin();
-    size_t i = 0;
-    while(it != tasks.end()) {
-        if(i == index && deletable(*it, force)) {
-            tasks.erase(it);
-            return true;
-        }
-        it++; i++;
-    }
-    return false;
+	auto it = getIterator(index);
+	if(it == this->endIterator()) {return false;}
+	if(!deletable(*it, force)) {return false;}
+	tasks.erase(it);
+	return true;
 }
 
 
@@ -72,20 +85,4 @@ bool kb::Frame::Markable() {
         if(!st.Markable()) {return false;}
     }
     return true;
-}
-
-
-bool kb::Frame::markSuperTask(index i, bool force) {
-	auto* st = this->getSuperTask(i);
-	if(st == nullptr) {return false;}
-
-	return st->Mark(force);
-}
-
-bool kb::Frame::unmarkSuperTask(index i) {
-	auto* st = this->getSuperTask(i);
-	if(st == nullptr) {return false;}
-
-	st->unMark();
-	return true;
 }

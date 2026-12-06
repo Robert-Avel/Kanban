@@ -67,13 +67,13 @@ static std::string formatVariant(const kb::OpData& v)
 	if (std::holds_alternative<kb::MasterFrame>(v)) {
 		return formatMasterFrame(std::get<kb::MasterFrame>(v), 0);
 	} else if(std::holds_alternative<kb::Frame>(v)) {
-           	return formatFrame(std::get<kb::Frame>(v), 0);
-      } else if(std::holds_alternative<kb::SuperTask>(v)) {
+        return formatFrame(std::get<kb::Frame>(v), 0);
+    } else if(std::holds_alternative<kb::SuperTask>(v)) {
       	return formatSuperTask(std::get<kb::SuperTask>(v), 0);
-      } else if(std::holds_alternative<kb::Task>(v)) {
+    } else if(std::holds_alternative<kb::Task>(v)) {
 		return formatTask(std::get<kb::Task>(v), 0);
 	} else if(std::holds_alternative<std::string>(v)) {
-           	return std::get<std::string>(v);
+        return std::get<std::string>(v);
 	} else if(std::holds_alternative<kb::index>(v)) {
 		return std::to_string(std::get<kb::index>(v));
 	} else return "NULL";
@@ -183,15 +183,7 @@ std::string KBCLmarkTask(
 }
 
 
-std::string KBCLmarkSuperTask(
-	kb::Kanban& kanban,
-	kb::index frame,
-	kb::index super_task,
-	bool force
-)
-{
-	return formatPayLoad(kanban.markSuperTask(frame, super_task, force));
-}
+
 
 
 std::string KBCLunmarkTask(
@@ -202,16 +194,6 @@ std::string KBCLunmarkTask(
 )
 {
 	return formatPayLoad(kanban.unmarkTask(frame, super_task, task));
-}
-
-
-std::string KBCLunmarkSuperTask(
-	kb::Kanban& kanban,
-	kb::index frame,
-	kb::index super_task
-)
-{
-	return formatPayLoad(kanban.unmarkSuperTask(frame, super_task));
 }
 
 
@@ -239,11 +221,11 @@ std::string KBCLSave(kb::Kanban& kanban)
 
 std::string KBCLgetKbName(kb::Kanban& kanban)
 {
-	return formatPayLoad(kanban.getKbName());
+	return formatPayLoad(kanban.getKanbanName());
 }
 
 std::string KBCLsetKbName(kb::Kanban& kanban, const std::string name)
 {
-	return formatPayLoad(kanban.setKbName(name));
+	return formatPayLoad(kanban.setKanbanName(name));
 
 }

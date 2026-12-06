@@ -11,14 +11,22 @@
 
 namespace kb {
 
-    using OpData = std::variant<MasterFrame, Frame, SuperTask, Task, std::string, index>;
 
-    class BasePayLoad {
-        Status status;
-        OpData payload;
-        std::string message;
+	using OpData = std::variant<
+		MasterFrame,
+		Frame,
+		SuperTask,
+		Task,
+		std::string,
+		index
+		>;
 
-        public:
+	class BasePayLoad {
+		Status status;
+		OpData payload;
+		std::string message;
+
+		public:
             BasePayLoad() = delete;
 
             BasePayLoad(Status status_, const OpData& payload_):

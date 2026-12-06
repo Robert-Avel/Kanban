@@ -7,12 +7,16 @@
 namespace kb
 {
     class Task {
-        protected:
+      	protected:
             std::string title;
             std::string description;
             bool marked;
+            //campo de meta
+            // campo de !importante!
 
-        public:
+	    public:
+
+
             Task() = delete;
             Task(std::string title_, std::string description_): title(title_), description(description_), marked(false) {}
             Task(std::string title_, std::string description_, bool mark): title(title_), description(description_), marked(mark) {}

@@ -93,22 +93,10 @@ CPP_FUNCTION_NEW(KBCLmarkTask, STRING, 3, (kaba, cframe, cstask, ctask),
 )
 
 
-CPP_FUNCTION_NEW(KBCLmarkSuperTask, STRING, 2, (kaba, cframe, cstask, cforce),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_FLAG(force)
-)
-
-
 CPP_FUNCTION_NEW(KBCLunmarkTask, STRING, 3, (kaba, cframe, cstask, ctask),
 	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
 	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
 	CPP_ARG_ASSEMBLY_NAMED(task, UNSIGNED_LONG)
-)
-
-CPP_FUNCTION_NEW(KBCLunmarkSuperTask, STRING, 2, (kaba, cframe, cstask),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
 )
 
 
@@ -139,25 +127,23 @@ CPP_FUNCTION_NEW(KBCLsetKbName, STRING, 1, (kaba, cname),
 int main() {
     cs::CerealShell cs;
 
-    cs.newFunction("tasknew", KBCLInewTask__outCShell);
-    cs.newFunction("stasknew", KBCLnewSuperTask__outCShell);
-    cs.newFunction("framenew", KBCLnewFrame__outCShell);
-    cs.newFunction("taskdelete", KBCLdeleteTask__outCShell);
-    cs.newFunction("staskdel", KBCLdeleteSuperTask__outCShell);
-    cs.newFunction("framedel", KBCLdeleteFrame__outCShell);
-    cs.newFunction("taskget", KBCLgetTask__outCShell);
-    cs.newFunction("staskget", KBCLgetSuperTask__outCShell);
-    cs.newFunction("frameget", KBCLgetFrame__outCShell);
-    cs.newFunction("kanbanget", KBCLgetKanban__outCShell);
-    cs.newFunction("taskmark", KBCLmarkTask__outCShell);
-    cs.newFunction("staskmark", KBCLmarkSuperTask__outCShell);
-    cs.newFunction("taskunmark", KBCLunmarkTask__outCShell);
-    cs.newFunction("staskunmark", KBCLunmarkSuperTask__outCShell);
-    cs.newFunction("staskmove", KBCLmoveSuperTask__outCShell);
-    cs.newFunction("kanbanopen", KBCLOpen__outCShell);
-    cs.newFunction("kanbansave", KBCLSave__outCShell);
-    cs.newFunction("kanbangetname", KBCLgetKbName__outCShell);
-    cs.newFunction("kanbansetname", KBCLsetKbName__outCShell);
+    cs.newFunction("task_new", KBCLInewTask__outCShell);
+    cs.newFunction("stask_new", KBCLnewSuperTask__outCShell);
+    cs.newFunction("frame_new", KBCLnewFrame__outCShell);
+    cs.newFunction("task_del", KBCLdeleteTask__outCShell);
+    cs.newFunction("stask_del", KBCLdeleteSuperTask__outCShell);
+    cs.newFunction("frame_del", KBCLdeleteFrame__outCShell);
+    cs.newFunction("task_get", KBCLgetTask__outCShell);
+    cs.newFunction("stask_get", KBCLgetSuperTask__outCShell);
+    cs.newFunction("frame_get", KBCLgetFrame__outCShell);
+    cs.newFunction("kanban-get", KBCLgetKanban__outCShell);
+    cs.newFunction("task_mark", KBCLmarkTask__outCShell);
+    cs.newFunction("task_unmark", KBCLunmarkTask__outCShell);
+    cs.newFunction("stask_move", KBCLmoveSuperTask__outCShell);
+    cs.newFunction("kanban_open", KBCLOpen__outCShell);
+    cs.newFunction("kanban_save", KBCLSave__outCShell);
+    cs.newFunction("kanban_getname", KBCLgetKbName__outCShell);
+    cs.newFunction("kanban_setname", KBCLsetKbName__outCShell);
 
     cs.initLoop("KanBan > ");
 }

@@ -46,7 +46,7 @@ kb::BasePayLoad kb::Kanban::Save() {
 }
 
 
-kb::BasePayLoad kb::Kanban::setKbName(const std::string name) {
+kb::BasePayLoad kb::Kanban::setKanbanName(const std::string name) {
 	if(name.empty()) {return {kb::Status::NO_INPUT, "<EMPTY>"};}
 	this->kb_name = name;
 
@@ -54,7 +54,7 @@ kb::BasePayLoad kb::Kanban::setKbName(const std::string name) {
 }
 
 
-kb::BasePayLoad kb::Kanban::getKbName() const {
+kb::BasePayLoad kb::Kanban::getKanbanName() const {
 	if(kb_name.empty()) {return {kb::Status::EMPTY, "<NAMELESS>"};}
 	return {kb::Status::SUCCESS, kb_name};
 }
@@ -200,18 +200,6 @@ kb::BasePayLoad kb::Kanban::markTask(index frame, index super_task, index task)
     return {SUCCESS, *t};
 }
 
-kb::BasePayLoad kb::Kanban::markSuperTask(index frame, index super_task, bool force)
-{
-    auto* f = kanban.getFrame(frame);
-    if(f == nullptr) {return {FRAME_NOT_FOUND, frame};}
-
-    auto* st = f->getSuperTask(super_task);
-    if(st == nullptr) {return {SUPER_TASK_NOT_FOUND, super_task};}
-
-    if(!st->Mark(force)) {return {INCOMPLETE_MARK, *st};}
-    else return {SUCCESS, *st};
-}
-
 
 kb::BasePayLoad kb::Kanban::unmarkTask(index frame, index super_task, index task)
 {
@@ -224,21 +212,10 @@ kb::BasePayLoad kb::Kanban::unmarkTask(index frame, index super_task, index task
     auto* t = st->getTask(task);
     if(t == nullptr) {return {TASK_NOT_FOUND, task};}
 
-    st->unMark();
+    t->unMark();
     return {SUCCESS, *t};
 }
 
-kb::BasePayLoad kb::Kanban::unmarkSuperTask(index frame, index super_task)
-{
-    auto* f = kanban.getFrame(frame);
-    if(f == nullptr) {return {FRAME_NOT_FOUND, frame};}
-
-    auto* st = f->getSuperTask(super_task);
-    if(st == nullptr) {return {SUPER_TASK_NOT_FOUND, super_task};}
-
-    st->unMark();
-    return {SUCCESS, *st};
-}
 
 
 kb::BasePayLoad kb::Kanban::moveSuperTask(

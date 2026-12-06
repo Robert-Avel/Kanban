@@ -3,7 +3,7 @@
 
 #include <cstddef>
 #include <string>
-#include <vector>
+#include <list>
 #include "Frame.hpp"
 #include "SuperTask.hpp"
 
@@ -20,16 +20,22 @@ namespace kb {
         DUPLICATED,
         INCOMPLETE_MARK,
         NO_INPUT,
-        EMPTY
+        EMPTY,
+        OUT_OF_RANGE
     };
 
     class MasterFrame {
-        std::vector<kb::Frame> frames;
+        std::list<kb::Frame> frames;
 
         static bool Markable(Frame& f);
         bool duplicated(const std::string& name);
 
-      std::pair<kb::index, kb::Status> moveTask(kb::Frame& origin_fram, kb::SuperTask& task, kb::Frame& dest_frame);
+        // CENTRALIZAR GETTERS DE ITERATORS
+
+        std::list<kb::Frame>::iterator getIterator(kb::index i);
+        std::list<kb::Frame>::iterator endIterator() {return this->frames.end();}
+
+        std::pair<kb::index, kb::Status> moveTask(kb::Frame& origin_fram, kb::SuperTask& task, kb::Frame& dest_frame);
         public:
             MasterFrame() = default;
 
@@ -49,10 +55,10 @@ namespace kb {
             std::pair<index, Frame*> newFrame(kb::Frame f);
             std::pair<index, Frame*> newFrame(std::string name);
 
-
+            Status moveFrame(kb::index origin, kb::index target);
             Status deleteFrame(index frame_index, bool force);
             void clear() {frames.clear();}
-    	};
+    };
 }
 
 #endif

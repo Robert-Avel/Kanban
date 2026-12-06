@@ -3,7 +3,7 @@
 
 #include "Task.hpp"
 #include <cstddef>
-#include <vector>
+#include <list>
 
 
 
@@ -11,21 +11,30 @@ namespace kb {
 
     	using index = size_t;
 
-    	using SubTasks = std::vector<kb::Task>;
+     	class SuperTask {
+       		std::string title;
+        	std::string description;
 
-     	class SuperTask: public kb::Task {
-	      SubTasks sub_tsk;
+         	std::list<kb::Task> sub_tsk;
 
-		inline bool deletable(const kb::Task t, bool force)
-	 		{return t.getMark() || force;}
-	      bool duplicated(const std::string& title);
+			inline bool deletable(const kb::Task t, bool force) {return t.getMark() || force;}
+		    bool duplicated(const std::string& title);
 
-	      public:
+			// CENTRALIZAR GETTERS DE ITERATORS
+
+			std::list<kb::Task>::iterator getIterator(kb::index i);
+			std::list<kb::Task>::iterator endIterator();
+
+		    public:
 	            SuperTask() = delete;
 	            SuperTask(std::string title_, std::string description_):
-	            kb::Task(title_, description_) {}
-	            SuperTask(std::string title_, std::string description_, bool mark):
-	            kb::Task(title_, description_, mark) {}
+	            title(title_), description(description_) {}
+
+	            void setTitle(std::string title_) {this->title = title_;}
+	            const std::string& getTitle() const {return this->title;}
+
+	            void setDescription(std::string description_) {this->description = description_;}
+	            const std::string& getDescription() const {return this->description;}
 
 	            std::pair<index, Task*> newSubTask(kb::Task tsk);
 
@@ -37,10 +46,8 @@ namespace kb {
 
 	            void clear() {sub_tsk.clear();}
 
-	            bool Markable() const override;
-
-	            bool Mark(bool force) override;
-	            bool switchMark(bool force) override;
+	            bool Markable() const;
+				bool getMark() const;
 
 	            auto begin() const {return sub_tsk.cbegin();}
 	            auto end() const {return sub_tsk.cend();}

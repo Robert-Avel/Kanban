@@ -19,8 +19,8 @@ namespace kb
             BasePayLoad Open(std::string name);
             BasePayLoad Save();
 
-            BasePayLoad getKbName() const;
-            BasePayLoad setKbName(const std::string name);
+            BasePayLoad getKanbanName() const;
+            BasePayLoad setKanbanName(const std::string name);
 
             BasePayLoad clear();
 
@@ -32,17 +32,14 @@ namespace kb
             BasePayLoad deleteSuperTask(index frame, index super_task, bool force);
             BasePayLoad deleteFrame(index frame, bool force);
 
-
             BasePayLoad getTask(index frame, index super_task, index task);
             BasePayLoad getSuperTask(index frame, index super_task);
             BasePayLoad getFrame(index frame);
             BasePayLoad getKanban();
 
             BasePayLoad markTask(index frame, index super_task, index task);
-            BasePayLoad markSuperTask(index frame, index super_task, bool force);
 
             BasePayLoad unmarkTask(index frame, index super_task, index task);
-            BasePayLoad unmarkSuperTask(index frame, index super_task);
 
             BasePayLoad moveSuperTask(index origin_frame, index super_task, index dest_frame, bool force);
 
