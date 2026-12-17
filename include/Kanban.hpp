@@ -45,6 +45,7 @@ namespace kb
 
             auto begin() const {return this->kanban.begin();}
             auto end() const {return this->kanban.end();}
+            size_t size() const {return kanban.size();}
     };
 };
 

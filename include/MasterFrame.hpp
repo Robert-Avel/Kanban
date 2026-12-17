@@ -25,14 +25,13 @@ namespace kb {
     };
 
     class MasterFrame {
-        std::list<kb::Frame> frames;
+        kb::KList<kb::Frame> frames;
 
         static bool Markable(Frame& f);
         bool duplicated(const std::string& name);
 
         // CENTRALIZAR GETTERS DE ITERATORS
 
-        std::list<kb::Frame>::iterator getIterator(kb::index i);
         std::list<kb::Frame>::iterator endIterator() {return this->frames.end();}
 
         std::pair<kb::index, kb::Status> moveTask(kb::Frame& origin_fram, kb::SuperTask& task, kb::Frame& dest_frame);

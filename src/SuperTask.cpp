@@ -3,19 +3,6 @@
 #include <cstdint>
 
 
-std::list<kb::Task>::iterator kb::SuperTask::getIterator(kb::index i)
-{
-	auto it = this->sub_tsk.begin();
-	size_t i_ = 0;
-	while(it != this->sub_tsk.end()) {
-		if(i == i_) {
-			return it;
-		}
-		i_++; it++;
-	}
-	return this->sub_tsk.end();
-}
-
 
 std::list<kb::Task>::iterator kb::SuperTask::endIterator() {return this->sub_tsk.end();}
 
@@ -31,7 +18,7 @@ bool kb::SuperTask::duplicated(const std::string& title) {
 
 
 kb::Task* kb::SuperTask::getTask(size_t index) {
-	auto it = this->getIterator(index);
+	auto it = this->sub_tsk.getIterator(index);
 	if(it == this->endIterator()) {return nullptr;}
     return &*it;
 }
@@ -59,7 +46,7 @@ std::pair<size_t, kb::Task*> kb::SuperTask::newSubTask(kb::Task tsk) {
 
 
 bool kb::SuperTask::deleteSubTask(size_t index, bool force) {
-	auto it = getIterator(index);
+	auto it = sub_tsk.getIterator(index);
 	if(it == this->endIterator()) {return false;}
 	if(!deletable(*it, force)) {return false;}
 	sub_tsk.erase(it);

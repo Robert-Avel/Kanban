@@ -21,7 +21,7 @@ ByteS kb::Data1::appendSuperTask(kb::SuperTask& stsk) {
     b.append(stsk.size());
 
     for(auto& f: stsk) {
-        b << appendTask(f);
+        b << kb::Data1::appendTask(f);
     }
 
     return b;
@@ -84,7 +84,7 @@ std::optional<kb::SuperTask> kb::Data1::popSuperTask(ByteS& d) {
 
 std::optional<kb::Frame> kb::Data1::popFrame(ByteS& d) {
     std::string name;
-    if(!d.pop(name)) {std::cout << ""; return {};}
+    if(!d.pop(name)) {return {};}
 
     kb::Frame output{name};
 

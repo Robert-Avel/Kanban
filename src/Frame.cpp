@@ -12,19 +12,6 @@ bool kb::Frame::duplicated(const std::string& title) {
     return false;
 }
 
-std::list<kb::SuperTask>::iterator kb::Frame::getIterator(kb::index i)
-{
-	auto it = this->tasks.begin();
-	size_t i_ = 0;
-	while(it != this->tasks.end()) {
-		if(i == i_) {
-			return it;
-		}
-		i_++; it++;
-	}
-	return this->tasks.end();
-}
-
 
 std::list<kb::SuperTask>::iterator kb::Frame::endIterator() {return this->tasks.end();}
 
@@ -43,7 +30,7 @@ std::pair<size_t, kb::SuperTask*> kb::Frame::newSuperTask(kb::SuperTask& st) {
 }
 
 kb::SuperTask* kb::Frame::getSuperTask(size_t index) {
-	auto it = this->getIterator(index);
+	auto it = this->tasks.getIterator(index);
 	if(it == this->endIterator()) {return nullptr;}
     return &*it;
 }
@@ -60,9 +47,9 @@ std::pair<size_t, kb::SuperTask*> kb::Frame::getSuperTask(std::string title) {
 
 
 bool kb::Frame::deleteSuperTask(size_t index, bool force) {
-	auto it = getIterator(index);
+	auto it = tasks.getIterator(index);
 	if(it == this->endIterator()) {return false;}
-	if(!deletable(*it, force)) {return false;}
+	if(!taskDeletable(*it, force)) {return false;}
 	tasks.erase(it);
 	return true;
 }
@@ -71,7 +58,7 @@ bool kb::Frame::deleteSuperTask(size_t index, bool force) {
 bool kb::Frame::deleteSuperTask(std::string title_, bool force) {
     auto it = tasks.begin();
     while(it != tasks.end()) {
-        if(it->getTitle() == title_ && deletable(*it, force)) {
+        if(it->getTitle() == title_ && taskDeletable(*it, force)) {
             tasks.erase(it);
             return true;
         }

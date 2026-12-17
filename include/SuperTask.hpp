@@ -4,6 +4,7 @@
 #include "Task.hpp"
 #include <cstddef>
 #include <list>
+#include "KList.hpp"
 
 
 
@@ -15,14 +16,13 @@ namespace kb {
        		std::string title;
         	std::string description;
 
-         	std::list<kb::Task> sub_tsk;
+         	kb::KList<kb::Task> sub_tsk;
 
 			inline bool deletable(const kb::Task t, bool force) {return t.getMark() || force;}
 		    bool duplicated(const std::string& title);
 
 			// CENTRALIZAR GETTERS DE ITERATORS
 
-			std::list<kb::Task>::iterator getIterator(kb::index i);
 			std::list<kb::Task>::iterator endIterator();
 
 		    public:

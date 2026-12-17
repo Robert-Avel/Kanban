@@ -4,7 +4,7 @@
 #include <cstdint>
 
 
-bool kb::MasterFrame::Markable(Frame& f) 
+bool kb::MasterFrame::Markable(Frame& f)
 {
     for(auto& st: f) {
         if(!st.getMark()) {return false;}
@@ -13,26 +13,12 @@ bool kb::MasterFrame::Markable(Frame& f)
 }
 
 
-bool kb::MasterFrame::duplicated(const std::string& name) 
+bool kb::MasterFrame::duplicated(const std::string& name)
 {
     for (auto& fr : frames) {
         if(fr.getName() == name) {return true;}
     }
     return false;
-}
-
-
-std::list<kb::Frame>::iterator kb::MasterFrame::getIterator(kb::index i) 
-{
-	auto it = this->frames.begin();
-	size_t i_ = 0;
-	while(it != this->frames.end()) {
-		if(i == i_) {
-			return it;
-		}
-		i_++; it++;
-	}
-	return this->frames.end();
 }
 
 
@@ -51,7 +37,7 @@ std::pair<kb::index, kb::Status> kb::MasterFrame::moveTask(kb::Frame& origin_fra
 
 
 kb::Frame* kb::MasterFrame::getFrame(size_t index) {
-	auto it = this->getIterator(index);
+	auto it = this->frames.getIterator(index);
 	if(it == this->endIterator()) {return nullptr;}
     return &*it;
 }
@@ -100,7 +86,7 @@ std::pair<size_t, kb::Frame*> kb::MasterFrame::newFrame(std::string name) {
 
 
 kb::Status kb::MasterFrame::deleteFrame(kb::index frame_index, bool force) {
-	auto target = this->getIterator(frame_index);
+	auto target = this->frames.getIterator(frame_index);
 	if(target == this->endIterator()) {return FRAME_NOT_FOUND;}
 	if(this->Markable(*target) || force) {
 		this->frames.erase(target);
@@ -113,10 +99,10 @@ kb::Status kb::MasterFrame::deleteFrame(kb::index frame_index, bool force) {
 kb::Status kb::MasterFrame::moveFrame(kb::index origin, kb::index target) {
 	if(target >= this->frames.size()) {return kb::Status::OUT_OF_RANGE;}
 
-	auto origin_it = this->getIterator(origin);
+	auto origin_it = this->frames.getIterator(origin);
 	if(origin_it == this->endIterator()) {return FRAME_NOT_FOUND;}
 
-	auto target_it = this->getIterator(target);
+	auto target_it = this->frames.getIterator(target);
 	if(target_it == this->endIterator()) {return OUT_OF_RANGE;}
 
 	this->frames.insert(target_it, *origin_it);

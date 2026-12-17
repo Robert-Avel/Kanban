@@ -27,7 +27,6 @@ static std::string formatSuperTask(const kb::SuperTask& st, uint16_t tab_level)
 	buffer << insertTab(tab_level) << (st.getMark() ? MARKDED : UNMARKDED) << SEPARATOR
 	<< st.getTitle() << SEPARATOR << st.getDescription() << '\n';
 
-	buffer << insertTab(tab_level) << "< TASKS >\n";
 	if(st.size() == 0) {buffer << insertTab(tab_level + 1) << "[ NO TASKS ]";}
 	for(const kb::Task& t: st) {
 		buffer << formatTask(t, tab_level + 1);
@@ -40,7 +39,6 @@ static std::string formatFrame(const kb::Frame& f, uint16_t tab_level)
 	std::stringstream buffer;
 	buffer << insertTab(tab_level) << "Frame : " << f.getName() << "\n";
 
-	buffer << insertTab(tab_level) << "< SUPER TASKS >\n";
 	if(f.size() == 0) {buffer << insertTab(tab_level + 1) << "[ NO SUPER TASKS ]";}
 	for(const kb::SuperTask& st: f) {
 		buffer << formatSuperTask(st, tab_level + 1);
@@ -56,6 +54,22 @@ static std::string formatMasterFrame(const kb::MasterFrame& mf, uint16_t tab_lev
 	buffer << insertTab(tab_level) << "< FRAMES >\n";
 	if(mf.size() == 0) {return insertTab(tab_level + 1) + "[ NO FRAMES ]";}
 	for(const kb::Frame& f: mf) {
+		buffer << formatFrame(f, tab_level + 1) << '\n';
+	}
+	return buffer.str();
+}
+
+
+static std::string formatKanban(const kb::Kanban& kanbn, uint16_t tab_level)
+{
+	std::stringstream buffer;
+
+	auto kanban_name = kanbn.getKanbanName().getString();
+
+	buffer << insertTab(tab_level)
+	 	<< ((kanban_name == nullptr) ? "<nameless_kanban" : *kanban_name) << "\n";
+	if(kanbn.size() == 0) {return insertTab(tab_level + 1) + "[ NO FRAMES ]";}
+	for(const kb::Frame& f: kanbn) {
 		buffer << formatFrame(f, tab_level + 1) << '\n';
 	}
 	return buffer.str();
@@ -168,7 +182,7 @@ std::string KBCLgetFrame(kb::Kanban& kanban, kb::index frame)
 
 std::string KBCLgetKanban(kb::Kanban& kanban)
 {
-	return formatPayLoad(kanban.getKanban());
+	return formatKanban(kanban, 0);
 }
 
 
