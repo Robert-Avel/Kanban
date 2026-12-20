@@ -19,7 +19,10 @@ static std::string STATUS[] = {
       "Sem entrada"
 };
 
-std::string KBCLInewTask(
+namespace KanbanCLI
+{
+
+std::string newTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -27,17 +30,17 @@ std::string KBCLInewTask(
 	const std::string& description
 );
 
-std::string KBCLnewSuperTask(
+std::string newSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	const std::string& title,
 	const std::string& description);
 
 
-std::string KBCLnewFrame(kb::Kanban& kanban, const std::string& name);
+std::string newFrame(kb::Kanban& kanban, const std::string& name);
 
 
-std::string KBCLdeleteTask(
+std::string deleteTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -46,7 +49,7 @@ std::string KBCLdeleteTask(
 );
 
 
-std::string KBCLdeleteSuperTask(
+std::string deleteSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -54,35 +57,35 @@ std::string KBCLdeleteSuperTask(
 );
 
 
-std::string KBCLdeleteFrame(kb::Kanban& kanban, kb::index frame, bool force);
+std::string deleteFrame(kb::Kanban& kanban, kb::index frame, bool force);
 
 
-std::string KBCLgetTask(
+std::string getTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
 	kb::index task
 );
 
-std::string KBCLgetSuperTask(
+std::string getSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task
 );
 
-std::string KBCLgetFrame(kb::Kanban& kanban, kb::index frame);
+std::string getFrame(kb::Kanban& kanban, kb::index frame);
 
-std::string KBCLgetKanban(kb::Kanban& kanban);
+std::string getKanban(kb::Kanban& kanban);
 
 
-std::string KBCLmarkTask(
+std::string markTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
 	kb::index task
 );
 
-std::string KBCLmarkSuperTask(
+std::string markSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -90,7 +93,7 @@ std::string KBCLmarkSuperTask(
 );
 
 
-std::string KBCLunmarkTask(
+std::string unmarkTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -98,14 +101,14 @@ std::string KBCLunmarkTask(
 );
 
 
-std::string KBCLunmarkSuperTask(
+std::string unmarkSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task
 );
 
 
-std::string KBCLmoveSuperTask(
+std::string moveSuperTask(
 	kb::Kanban& kanban,
 	kb::index origin_frame,
 	kb::index super_task,
@@ -114,10 +117,11 @@ std::string KBCLmoveSuperTask(
 );
 
 
-std::string KBCLOpen(kb::Kanban& kanban, std::string name);
+std::string Open(kb::Kanban& kanban, std::string name);
 
-std::string KBCLSave(kb::Kanban& kanban);
+std::string Save(kb::Kanban& kanban);
 
-std::string KBCLgetKbName(kb::Kanban& kanban);
+std::string getKbName(kb::Kanban& kanban);
 
-std::string KBCLsetKbName(kb::Kanban& kanban, const std::string name);
+std::string setKbName(kb::Kanban& kanban, const std::string name);
+}

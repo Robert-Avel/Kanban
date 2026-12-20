@@ -28,122 +28,131 @@ std::string translateStatus(kb::Status s) {
     }
 }
 
-static kb::Kanban kaba("./");
+static kb::Kanban kaba(".local/share/");
 
-CPP_FUNCTION_NEW(KBCLInewTask, STRING, 4, (kaba, cframe, cstask, ctitle, cdescription),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(title, STRING)
-	CPP_ARG_ASSEMBLY_NAMED(description, STRING)
+CPP_FUNCTION_NEW(KBnewTask, KanbanCLI::newTask, STRING, 4, (kaba, c0, c1, c2, c3),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(2, STRING)
+	CPP_ARG_ASSEMBLY_POS(3, STRING)
 )
 
 
-CPP_FUNCTION_NEW(KBCLnewSuperTask, STRING, 3, (kaba, cframe, ctitle, cdescription),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(title, STRING)
-	CPP_ARG_ASSEMBLY_NAMED(description, STRING)
+CPP_FUNCTION_NEW(KBnewSuperTask, KanbanCLI::newSuperTask, STRING, 3, (kaba, c0, c1, c2),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, STRING)
+	CPP_ARG_ASSEMBLY_POS(2, STRING)
 )
 
-CPP_FUNCTION_NEW(KBCLnewFrame, STRING, 1, (kaba, cname),
-	CPP_ARG_ASSEMBLY_NAMED(name, STRING)
+CPP_FUNCTION_NEW(KBnewFrame, KanbanCLI::newFrame, STRING, 1, (kaba, c0),
+	CPP_ARG_ASSEMBLY_POS(0, STRING)
 )
 
 
-CPP_FUNCTION_NEW(KBCLdeleteTask, STRING, 3, (kaba, cframe, cstask, ctask, cforce),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(task, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBdeleteTask, KanbanCLI::deleteTask, STRING, 3, (kaba, c0, c1, c2, cforce),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(2, UNSIGNED_LONG)
 	CPP_ARG_FLAG(force)
 
 )
 
-CPP_FUNCTION_NEW(KBCLdeleteSuperTask, STRING, 2, (kaba, cframe, cstask, cforce),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBdeleteSuperTask, KanbanCLI::deleteSuperTask, STRING, 2, (kaba, c0, c1, cforce),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
 	CPP_ARG_FLAG(force)
 )
 
-CPP_FUNCTION_NEW(KBCLdeleteFrame, STRING, 1, (kaba, cframe, cforce),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBdeleteFrame, KanbanCLI::deleteFrame, STRING, 1, (kaba, c0, cforce),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
 	CPP_ARG_FLAG(force)
 )
 
-CPP_FUNCTION_NEW(KBCLgetTask, STRING, 3, (kaba, cframe, cstask, ctask),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(task, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBgetTask, KanbanCLI::getTask, STRING, 3, (kaba, c0, c1, c2),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(2, UNSIGNED_LONG)
 )
 
-CPP_FUNCTION_NEW(KBCLgetSuperTask, STRING, 2, (kaba, cframe, cstask),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBgetSuperTask, KanbanCLI::getSuperTask, STRING, 2, (kaba, c0, c1),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
 )
 
-CPP_FUNCTION_NEW(KBCLgetFrame, STRING, 1, (kaba, cframe),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBgetFrame, KanbanCLI::getFrame, STRING, 1, (kaba, c0),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
 )
 
-CPP_FUNCTION_NEW(KBCLgetKanban, STRING, 0, (kaba))
+CPP_FUNCTION_NEW(KBgetKanban, KanbanCLI::getKanban, STRING, 0, (kaba))
 
 
-CPP_FUNCTION_NEW(KBCLmarkTask, STRING, 3, (kaba, cframe, cstask, ctask),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(task, UNSIGNED_LONG)
-)
-
-
-CPP_FUNCTION_NEW(KBCLunmarkTask, STRING, 3, (kaba, cframe, cstask, ctask),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(task, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBmarkTask, KanbanCLI::markTask, STRING, 3, (kaba, c0, c1, c2),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(2, UNSIGNED_LONG)
 )
 
 
-CPP_FUNCTION_NEW(KBCLmoveSuperTask, STRING, 3, (kaba, cframe, cstask, cmto, cforce),
-	CPP_ARG_ASSEMBLY_NAMED(frame, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(stask, UNSIGNED_LONG)
-	CPP_ARG_ASSEMBLY_NAMED(mto, UNSIGNED_LONG)
+CPP_FUNCTION_NEW(KBunmarkTask, KanbanCLI::unmarkTask, STRING, 3, (kaba, c0, c1, c2),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(2, UNSIGNED_LONG)
+)
+
+
+CPP_FUNCTION_NEW(KBmoveSuperTask, KanbanCLI::moveSuperTask, STRING, 3, (kaba, c0, c1, c2, cforce),
+	CPP_ARG_ASSEMBLY_POS(0, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(1, UNSIGNED_LONG)
+	CPP_ARG_ASSEMBLY_POS(2, UNSIGNED_LONG)
 	CPP_ARG_FLAG(force)
 )
 
 
-CPP_FUNCTION_NEW(KBCLOpen, STRING, 1, (kaba, cname),
-	CPP_ARG_ASSEMBLY_NAMED(name, STRING)
+CPP_FUNCTION_NEW(KBOpen, KanbanCLI::Open, STRING, 1, (kaba, c0),
+	CPP_ARG_ASSEMBLY_POS(0, STRING)
 )
 
 
-CPP_FUNCTION_NEW(KBCLSave, STRING, 0, (kaba))
+CPP_FUNCTION_NEW(KBSave, KanbanCLI::Save, STRING, 0, (kaba))
 
 
-CPP_FUNCTION_NEW(KBCLgetKbName, STRING, 0, (kaba))
+CPP_FUNCTION_NEW(KBgetKbName, KanbanCLI::getKbName, STRING, 0, (kaba))
 
 
-CPP_FUNCTION_NEW(KBCLsetKbName, STRING, 1, (kaba, cname),
-	CPP_ARG_ASSEMBLY_NAMED(name, STRING)
+CPP_FUNCTION_NEW(KBsetKbName, KanbanCLI::setKbName, STRING, 1, (kaba, c0),
+	CPP_ARG_ASSEMBLY_POS(0, STRING)
 )
 
 
 int main() {
     cs::CerealShell cs;
 
-    cs.newFunction("task_new", KBCLInewTask__outCShell);
-    cs.newFunction("stask_new", KBCLnewSuperTask__outCShell);
-    cs.newFunction("frame_new", KBCLnewFrame__outCShell);
-    cs.newFunction("task_del", KBCLdeleteTask__outCShell);
-    cs.newFunction("stask_del", KBCLdeleteSuperTask__outCShell);
-    cs.newFunction("frame_del", KBCLdeleteFrame__outCShell);
-    cs.newFunction("task_get", KBCLgetTask__outCShell);
-    cs.newFunction("stask_get", KBCLgetSuperTask__outCShell);
-    cs.newFunction("frame_get", KBCLgetFrame__outCShell);
-    cs.newFunction("kanban-get", KBCLgetKanban__outCShell);
-    cs.newFunction("task_mark", KBCLmarkTask__outCShell);
-    cs.newFunction("task_unmark", KBCLunmarkTask__outCShell);
-    cs.newFunction("stask_move", KBCLmoveSuperTask__outCShell);
-    cs.newFunction("kanban_open", KBCLOpen__outCShell);
-    cs.newFunction("kanban_save", KBCLSave__outCShell);
-    cs.newFunction("kanban_getname", KBCLgetKbName__outCShell);
-    cs.newFunction("kanban_setname", KBCLsetKbName__outCShell);
+    cs.newFunction("task_new", KBnewTask);
+    cs.newFunction("task_del", KBdeleteTask);
+    cs.newFunction("task_get", KBgetTask);
+    cs.newFunction("task_mark", KBmarkTask);
+    cs.newFunction("task_unmark", KBunmarkTask);
+
+    cs.newFunction("stask_del", KBdeleteSuperTask);
+    cs.newFunction("stask_new", KBnewSuperTask);
+    cs.newFunction("stask_get", KBgetSuperTask);
+    cs.newFunction("stask_move", KBmoveSuperTask);
+
+    cs.newFunction("frame_new", KBnewFrame);
+    cs.newFunction("frame_get", KBgetFrame);
+    cs.newFunction("frame_del", KBdeleteFrame);
+
+    cs.newFunction("kanban_get", KBgetKanban);
+    cs.newFunction("kanban_open", KBOpen);
+    cs.newFunction("kanban_save", KBSave);
+    cs.newFunction("kanban_getname", KBgetKbName);
+    cs.newFunction("kanban_setname", KBsetKbName);
 
     cs.initLoop("KanBan > ");
 }
+
+/*
+ * Salvamento de arquivo concertado
+ * agora salva no HOME
+ * atualizado com o Cereal Shell
+ */

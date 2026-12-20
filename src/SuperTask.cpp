@@ -67,6 +67,8 @@ bool kb::SuperTask::deleteSubTask(std::string title, bool force) {
 }
 
 bool kb::SuperTask::Markable() const {
+	if(this->sub_tsk.empty()) {return false;}
+
 	for(auto& t: sub_tsk) {
         if (!t.getMark()) {
             return false;

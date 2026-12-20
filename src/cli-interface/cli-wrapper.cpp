@@ -11,7 +11,7 @@
 
 
 static std::string insertTab(uint16_t level) {
-	return std::string(level, '\t');
+	return std::string(level * 2, ' ');
 }
 
 
@@ -37,9 +37,9 @@ static std::string formatSuperTask(const kb::SuperTask& st, uint16_t tab_level)
 static std::string formatFrame(const kb::Frame& f, uint16_t tab_level)
 {
 	std::stringstream buffer;
-	buffer << insertTab(tab_level) << "Frame : " << f.getName() << "\n";
+	buffer << insertTab(tab_level) << f.getName() << "\n";
 
-	if(f.size() == 0) {buffer << insertTab(tab_level + 1) << "[ NO SUPER TASKS ]";}
+	if(f.size() == 0) {buffer << insertTab(tab_level + 1) << "...";}
 	for(const kb::SuperTask& st: f) {
 		buffer << formatSuperTask(st, tab_level + 1);
 	}
@@ -52,7 +52,7 @@ static std::string formatMasterFrame(const kb::MasterFrame& mf, uint16_t tab_lev
 	std::stringstream buffer;
 
 	buffer << insertTab(tab_level) << "< FRAMES >\n";
-	if(mf.size() == 0) {return insertTab(tab_level + 1) + "[ NO FRAMES ]";}
+	if(mf.size() == 0) {return insertTab(tab_level + 1) + "...";}
 	for(const kb::Frame& f: mf) {
 		buffer << formatFrame(f, tab_level + 1) << '\n';
 	}
@@ -68,7 +68,7 @@ static std::string formatKanban(const kb::Kanban& kanbn, uint16_t tab_level)
 
 	buffer << insertTab(tab_level)
 	 	<< ((kanban_name == nullptr) ? "<nameless_kanban" : *kanban_name) << "\n";
-	if(kanbn.size() == 0) {return insertTab(tab_level + 1) + "[ NO FRAMES ]";}
+	if(kanbn.size() == 0) {return insertTab(tab_level + 1) + "...";}
 	for(const kb::Frame& f: kanbn) {
 		buffer << formatFrame(f, tab_level + 1) << '\n';
 	}
@@ -100,7 +100,7 @@ static std::string formatPayLoad(const kb::BasePayLoad& bp) {
  	+ formatVariant(bp.getVariant());
 }
 
-std::string KBCLInewTask(
+std::string KanbanCLI::newTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -111,7 +111,7 @@ std::string KBCLInewTask(
 	return formatPayLoad(kanban.newTask(frame, super_task, title, description));
 }
 
-std::string KBCLnewSuperTask(
+std::string KanbanCLI::newSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	const std::string& title,
@@ -121,13 +121,13 @@ std::string KBCLnewSuperTask(
 }
 
 
-std::string KBCLnewFrame(kb::Kanban& kanban, const std::string& name)
+std::string KanbanCLI::newFrame(kb::Kanban& kanban, const std::string& name)
 {
 	return formatPayLoad(kanban.newFrame(name));
 }
 
 
-std::string KBCLdeleteTask(
+std::string KanbanCLI::deleteTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -139,7 +139,7 @@ std::string KBCLdeleteTask(
 }
 
 
-std::string KBCLdeleteSuperTask(
+std::string KanbanCLI::deleteSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -150,13 +150,13 @@ std::string KBCLdeleteSuperTask(
 }
 
 
-std::string KBCLdeleteFrame(kb::Kanban& kanban, kb::index frame, bool force)
+std::string KanbanCLI::deleteFrame(kb::Kanban& kanban, kb::index frame, bool force)
 {
 	return formatPayLoad(kanban.deleteFrame(frame, force));
 }
 
 
-std::string KBCLgetTask(
+std::string KanbanCLI::getTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -166,7 +166,7 @@ std::string KBCLgetTask(
 	return formatPayLoad(kanban.getTask(frame, super_task, task));
 }
 
-std::string KBCLgetSuperTask(
+std::string KanbanCLI::getSuperTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task
@@ -175,18 +175,18 @@ std::string KBCLgetSuperTask(
 	return formatPayLoad(kanban.getSuperTask(frame, super_task));
 }
 
-std::string KBCLgetFrame(kb::Kanban& kanban, kb::index frame)
+std::string KanbanCLI::getFrame(kb::Kanban& kanban, kb::index frame)
 {
 	return formatPayLoad(kanban.getFrame(frame));
 }
 
-std::string KBCLgetKanban(kb::Kanban& kanban)
+std::string KanbanCLI::getKanban(kb::Kanban& kanban)
 {
 	return formatKanban(kanban, 0);
 }
 
 
-std::string KBCLmarkTask(
+std::string KanbanCLI::markTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -200,7 +200,7 @@ std::string KBCLmarkTask(
 
 
 
-std::string KBCLunmarkTask(
+std::string KanbanCLI::unmarkTask(
 	kb::Kanban& kanban,
 	kb::index frame,
 	kb::index super_task,
@@ -211,7 +211,7 @@ std::string KBCLunmarkTask(
 }
 
 
-std::string KBCLmoveSuperTask(
+std::string KanbanCLI::moveSuperTask(
 	kb::Kanban& kanban,
 	kb::index origin_frame,
 	kb::index super_task,
@@ -223,22 +223,22 @@ std::string KBCLmoveSuperTask(
 }
 
 
-std::string KBCLOpen(kb::Kanban& kanban, std::string name)
+std::string KanbanCLI::Open(kb::Kanban& kanban, std::string name)
 {
 	return formatPayLoad(kanban.Open(name));
 }
 
-std::string KBCLSave(kb::Kanban& kanban)
+std::string KanbanCLI::Save(kb::Kanban& kanban)
 {
 	return formatPayLoad(kanban.Save());
 }
 
-std::string KBCLgetKbName(kb::Kanban& kanban)
+std::string KanbanCLI::getKbName(kb::Kanban& kanban)
 {
 	return formatPayLoad(kanban.getKanbanName());
 }
 
-std::string KBCLsetKbName(kb::Kanban& kanban, const std::string name)
+std::string KanbanCLI::setKbName(kb::Kanban& kanban, const std::string name)
 {
 	return formatPayLoad(kanban.setKanbanName(name));
 

@@ -65,10 +65,13 @@ std::optional<kb::Task> kb::Data1::popTask(ByteS& d) {
 
 
 std::optional<kb::SuperTask> kb::Data1::popSuperTask(ByteS& d) {
-    auto mst = popTask(d);
-    if(!mst.has_value()) {return {};}
+	std::string title;
+    d.pop(title);
 
-    kb::SuperTask output = {mst->getTitle(), mst->getDescription()};
+    std::string description;
+    d.pop(description);
+
+    kb::SuperTask output = {title, description};
     size_t size = {};
     d.pop(size);
 

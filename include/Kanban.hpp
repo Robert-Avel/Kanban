@@ -5,6 +5,8 @@
 #include "Payload.hpp"
 #include <string>
 
+#define DATA_DIR "LKanban/"
+
 namespace kb
 {
     class Kanban {
@@ -12,8 +14,13 @@ namespace kb
         std::string app_data_path;
         std::string kb_name;
 
+        void makeDataDir();
+        inline std::string makeDataPath(std::string kb_name = "", bool home = true);
+
         public:
-            Kanban(std::string appdata_path): app_data_path(appdata_path) {}
+            Kanban(std::string appdata_path): app_data_path(appdata_path) {
+            	makeDataDir();
+            }
 
 
             BasePayLoad Open(std::string name);

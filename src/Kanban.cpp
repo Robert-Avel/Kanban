@@ -3,20 +3,41 @@
 #include "MasterFrame.hpp"
 #include "Payload.hpp"
 #include "SuperTask.hpp"
+#include <cstddef>
+#include <cstdlib>
 #include <ctime>
+#include <filesystem>
+#include <iostream>
 #include <string>
 
 #define DATA_FILE_EXT ".kb"
 
 
+void kb::Kanban::makeDataDir() {
+	std::filesystem::create_directories(makeDataPath());
+}
+
+std::string kb::Kanban::makeDataPath(std::string kb_name, bool home) {
+	std::string dir = app_data_path + DATA_DIR;
+	if(home) {
+		const char* hm = getenv("HOME");
+		dir = hm + ("/" + dir);
+	}
+
+	if(kb_name.empty()) {return dir;}
+	return dir + kb_name + DATA_FILE_EXT;
+}
+
+
+
 kb::BasePayLoad kb::Kanban::Open(std::string name) {
     std::ifstream file;
     if(name.empty())
-        {return {NO_INPUT, this->app_data_path + "???" + DATA_FILE_EXT, "NO_NAME"};}
-    auto final_path = this->app_data_path + name + DATA_FILE_EXT;
+        {return {NO_INPUT, makeDataPath("???"), "NO_NAME"};}
+    auto final_path = makeDataPath(name);
 
     file.open(final_path, std::ios::in | std::ios::app | std::ios::binary);
-    if(!file) {return {FAIL, final_path, "NO_NAME"};}
+    if(!file) {return {FAIL, final_path, "FATAL_ERROR"};}
 
     auto buffer = kb::DataManager::load(file, final_path);
     file.close();
@@ -31,18 +52,17 @@ kb::BasePayLoad kb::Kanban::Open(std::string name) {
 
 
 kb::BasePayLoad kb::Kanban::Save() {
-	std::string& name = this->kb_name;
+   	std::ofstream file;
+   	if(this->kb_name.empty())
+       	{return {NO_INPUT, makeDataPath("???"), "NO_NAME"};}
 
-    	std::ofstream file;
-     	if(name.empty() && this->kb_name.empty())
-        	{return {NO_INPUT, this->app_data_path + "???" + DATA_FILE_EXT, "NO_NAME"};}
+    auto final_path = makeDataPath(this->kb_name);
+    file.open(final_path , std::ios::out | std::ios::binary | std::ios::trunc);
+    if(!file) {return {FAIL, final_path, "FAIL_OPEN"};}
 
-      auto final_path = this->app_data_path + (name.empty() ? kb_name : name) + DATA_FILE_EXT;
-      file.open(final_path , std::ios::out | std::ios::binary | std::ios::trunc);
-
-      kb::DataManager::save(file, this->kanban);
-      file.close();
-      return {SUCCESS, this->kanban};
+    kb::DataManager::save(file, this->kanban);
+    file.close();
+    return {SUCCESS, this->kanban};
 }
 
 
